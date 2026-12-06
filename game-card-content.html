@@ -129,8 +129,8 @@
         .tri-aside img { width: 38px; height: 38px; }
         .tri-aside span { font-size: 0.6rem; }
     }
-    /* ★特技は7つを輪に並べる（2026-09-01 user指示。ただの一覧より目を引くため）。
-       ⚠7個は奇数なので左右対称にはならない。輪なので等間隔（360/7 = 51.43度）で問題ない。
+    /* ★特技は8つを輪に並べる（2026-09-01 user指示。ただの一覧より目を引くため）。
+       ★2026-12-06 「瞬間」を足して8つ。等間隔（360/8 = 45度）。
        ⚠説明文は輪の中に入らない → 選んだものを中央に出す。
        ⚠幅760px未満では中央が狭すぎるので、中央は「TRAITS」固定で説明は輪の下に出す。 */
     .trait-ring-wrap { margin-top: 2.5rem; }
@@ -435,6 +435,9 @@
                     <button type="button" class="trait-node" aria-label="星読" data-i="6" aria-pressed="false">
                         <img alt="星読" src="assets/icons/trait-star.webp">
                     </button>
+                    <button type="button" class="trait-node" aria-label="瞬間" data-i="7" aria-pressed="false">
+                        <img alt="瞬間" src="assets/icons/trait-shunkan.webp">
+                    </button>
                     <div class="trait-center" aria-hidden="true">
                         <div class="trait-center__name"></div>
                         <div class="trait-center__desc"></div>
@@ -702,20 +705,21 @@
     /* ⚠説明文はここが唯一の置き場。HTML側には持たせない（2箇所に書くとズレるため） */
     var DESC = [
         '移動速度は遅くなるが、姿を隠して進むことができる。奇襲状態で敵に接触したときにダメージを与える。',
-        '試合開始時にBGゲージが一定量溜まっている。',
+        '試合開始時にBGゲージが一定量溜まっている。ただし退却すると、相手のBGが多く溜まる。',
         '移動速度は遅くなるが、縄張りゲージを削るスピードが早い。',
         '体が大きく、乱闘中でも侵攻し続けることができる。',
         '壊れた門の前に立つと、門を治すことができる。また一定量縄張りゲージを回復することが可能になる。',
-        '巣穴でより早く回復することができる。',
-        '退却したときの天牙ゲージが多く溜まる。'
+        '巣穴でより早く回復することができる。ただし巣穴から出るまでの時間が長くなる。',
+        '試合開始時に天牙ゲージが一定量溜まる。ただし退却すると、相手の天牙ゲージも溜まる。',
+        '巣穴から出るとき、門より前の場所から出撃する。ただし門のすぐ近くには出られない。'
     ];
-    var NAMES = ['奇襲', '王気', '石割', '巨体', '修理', '休眠', '星読'];
+    var NAMES = ['奇襲', '王気', '石割', '巨体', '修理', '休眠', '星読', '瞬間'];
     var nodes = [].slice.call(ring.querySelectorAll('.trait-node'));
     var cName = ring.querySelector('.trait-center__name');
     var cDesc = ring.querySelector('.trait-center__desc');
     var detail = document.querySelector('.trait-detail');
 
-    /* ★真上から時計回りに等間隔。7個なので 360/7 = 51.43度ずつ */
+    /* ★真上から時計回りに等間隔。8個なので 360/8 = 45度ずつ */
     var R = 38;
     for (var i = 0; i < nodes.length; i++) {
         var a = (-90 + i * 360 / nodes.length) * Math.PI / 180;
