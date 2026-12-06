@@ -182,7 +182,7 @@
     @media (prefers-reduced-motion: reduce) {
         .trait-node img { transition: none; }
     }
-    /* ★コストの5段階。1 / 1.5 / 2 / 2.5 / 3（CardDatabase の実データと一致）。
+    /* ★コストの6段階。1 / 2 / 3 / 4 / 5 / 6（CardDatabase の実データと一致・2026-11-21 にコストを2倍にした）。
        ⚠段が増えるほど濃く・大きくして「重さ」を出す。 */
     .cost-steps {
         display: flex; align-items: center;
@@ -195,11 +195,12 @@
         background: linear-gradient(180deg, rgba(249,168,37,0.10), rgba(249,168,37,0.02));
         color: #F9A825; font-weight: 700; letter-spacing: 0.04em;
     }
-    .cost-steps li:nth-child(1) { width: 52px; height: 52px; font-size: 0.9rem;  opacity: 0.55; }
-    .cost-steps li:nth-child(2) { width: 60px; height: 60px; font-size: 0.95rem; opacity: 0.68; }
-    .cost-steps li:nth-child(3) { width: 68px; height: 68px; font-size: 1.05rem; opacity: 0.80; }
-    .cost-steps li:nth-child(4) { width: 76px; height: 76px; font-size: 1.1rem;  opacity: 0.90; }
-    .cost-steps li:nth-child(5) { width: 84px; height: 84px; font-size: 1.2rem;  opacity: 1; }
+    .cost-steps li:nth-child(1) { width: 52px; height: 52px; font-size: 0.9rem;  opacity: 0.50; }
+    .cost-steps li:nth-child(2) { width: 60px; height: 60px; font-size: 0.95rem; opacity: 0.60; }
+    .cost-steps li:nth-child(3) { width: 68px; height: 68px; font-size: 1.05rem; opacity: 0.70; }
+    .cost-steps li:nth-child(4) { width: 76px; height: 76px; font-size: 1.1rem;  opacity: 0.80; }
+    .cost-steps li:nth-child(5) { width: 84px; height: 84px; font-size: 1.2rem;  opacity: 0.90; }
+    .cost-steps li:nth-child(6) { width: 92px; height: 92px; font-size: 1.3rem;  opacity: 1; }
 
     .cost-notes { margin: 2.2rem 0 0; }
     .cost-notes p {
@@ -215,6 +216,7 @@
         .cost-steps li:nth-child(3) { width: 52px; height: 52px; font-size: 0.86rem; }
         .cost-steps li:nth-child(4) { width: 58px; height: 58px; font-size: 0.9rem; }
         .cost-steps li:nth-child(5) { width: 64px; height: 64px; font-size: 0.95rem; }
+        .cost-steps li:nth-child(6) { width: 70px; height: 70px; font-size: 1rem; }
     }
     /* ★ATK・DEF・MND。3つ横並び（狭い画面は縦） */
     /* ⚠3列にすると1行10文字しか入らず（本文736px / 3列 = 235px）、MNDが6行になった。
@@ -293,7 +295,7 @@
 
             <h2 class="section-title" style="margin-top:2.5rem;">RARITY &amp; ACE CANDIDATES</h2>
             <p class="section-lead">レアリティについて</p>
-            <p class="section-body" style="margin-bottom:0.5rem;">レアリティが高いほど、エース効果の候補が増える。<br>
+            <p class="section-body" style="margin-bottom:0.5rem;">選べるエース効果は、キャラごとに違う。<br>
             また、枠の色は<a href="game-deck.html">勢力</a>を表す。</p>
             <div class="section-body rar-note" style="margin-top:0;">
                 <p>※バトルで使用できるエース効果は3つまでとしているため、試合毎に適切な選択を行う必要がある。</p>
@@ -348,7 +350,7 @@
                             <div class="type-meta">POWER</div>
                         </div>
                     </div>
-                    <ul class="type-acts"><li>キャラの前方に爪オーラが常時発生し、触れた敵に継続ダメージを与える。</li><li>速い敵に当てると牙撃が発動し、スタン＋大ダメージをあたえる。</li><li>アクションボタンを長押しすると旋刃が発動し、爪オーラが周囲を一周する。</li></ul>
+                    <ul class="type-acts"><li>キャラの前方に爪オーラが常時発生し、触れた敵に継続ダメージを与える。</li><li>速い敵に当てると牙撃が発動し、スタン＋大ダメージをあたえる。</li><li>カードを長押しすると旋刃が発動し、爪オーラが周囲を一周する。</li></ul>
                 </article>
                 <article class="type-card speed">
                     <div class="type-head">
@@ -358,7 +360,7 @@
                             <div class="type-meta">SPEED</div>
                         </div>
                     </div>
-                    <ul class="type-acts"><li>カードを動かし続けると猛突状態になり、敵に猛突ダメージを与える。</li><li>猛突状態でアクションボタンを長押しすると、移動しながら攻撃する剛突が発生する。</li></ul>
+                    <ul class="type-acts"><li>カードを動かし続けると猛突状態になり、敵に猛突ダメージを与える。</li><li>猛突状態でカードを長押しすると、移動しながら攻撃する剛突が発生する。</li></ul>
                 </article>
                 <article class="type-card technique">
                     <div class="type-head">
@@ -368,7 +370,7 @@
                             <div class="type-meta">TECHNIQUE</div>
                         </div>
                     </div>
-                    <ul class="type-acts"><li>静止しているとき、射程内の敵へ自動で一定間隔で投石する。</li><li>アクションボタンを押して一定時間溜めると獣玉を使用することができる。</li><li>獣玉は着弾地点の範囲内にいるキャラにダメージを与える。</li></ul>
+                    <ul class="type-acts"><li>静止しているとき、射程内の敵へ自動で一定間隔で投石する。</li><li>カードを押して一定時間溜めると獣玉を使用することができる。</li><li>獣玉は着弾地点の範囲内にいるキャラにダメージを与える。</li></ul>
                 </article>
                 <article class="type-card neutral">
                     <div class="type-head">
@@ -387,18 +389,19 @@
             <h2 class="section-title">COST</h2>
             <img class="sd-figure" src="assets/sd/cost_knight.webp" alt="" width="474" height="720" loading="lazy">
             <p class="section-lead">コストについて</p>
-            <p class="section-body">デッキに登録できるキャラは最大8枚、合計コスト8以内で構築する必要がある。</p>
+            <p class="section-body">デッキに登録できるキャラは最大8枚、合計コスト16以内で構築する必要がある。</p>
             <ol class="cost-steps">
                     <li><span class="cost-step__n">1</span></li>
-                    <li><span class="cost-step__n">1.5</span></li>
                     <li><span class="cost-step__n">2</span></li>
-                    <li><span class="cost-step__n">2.5</span></li>
                     <li><span class="cost-step__n">3</span></li>
+                    <li><span class="cost-step__n">4</span></li>
+                    <li><span class="cost-step__n">5</span></li>
+                    <li><span class="cost-step__n">6</span></li>
             </ol>
             <div class="cost-notes">
                 <p>コストが高いほどATK・DEF・MNDが高く、タイプごとのアクションも強くなる。</p>
-                <p>敵を退却させると、そのコストのぶんだけ退却させた味方のBGが溜まる。</p>
-                <p>味方が退却すると、そのコストのぶんだけ味方の天牙ゲージが溜まる。</p>
+                <p>コストが高い敵を退却させるほど、退却させた味方のBGが多く溜まる。</p>
+                <p>コストが高い味方が退却するほど、味方の天牙ゲージが多く溜まる。</p>
             </div>
         </div>
 
