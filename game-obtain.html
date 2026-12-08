@@ -8,6 +8,34 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
+    <style>
+    /* ★勢力のエンブレムの並び。game-deck.html と同じ値（2026-12-09） */
+    .faction-emblems {
+        display: flex; justify-content: center; flex-wrap: wrap;
+        gap: 2.2rem; margin-top: 2rem;
+    }
+    .faction-emblem {
+        display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+    }
+    .faction-emblem img {
+        width: 84px; height: 84px; object-fit: contain;
+        opacity: 0.9; transition: opacity 0.2s ease;
+    }
+    .faction-emblem span {
+        color: #bbb; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
+        transition: color 0.2s ease;
+    }
+    .faction-emblem:hover { transform: translateY(-3px); }
+    .faction-emblem:hover img { opacity: 1; }
+    .faction-emblem:hover span { color: #F9A825; }
+    @media (max-width: 560px) {
+        .faction-emblems { gap: 1.4rem; }
+        .faction-emblem img { width: 64px; height: 64px; }
+        .faction-emblem span { font-size: 0.8rem; }
+    }
+    </style>
     <meta property="og:title" content="入手方法 - BFTK">
     <meta property="og:description" content="はじめから4つの勢力で戦える。ガチャ、ログインボーナス、デイリー・ウィークリー報酬。">
     <meta property="og:url" content="https://bftk-game.com/game-obtain.html">
@@ -43,6 +71,24 @@
             <h2 class="section-title">START</h2>
             <p class="section-lead">はじめから、4つの勢力で戦える。</p>
             <p class="section-body">最初に配られるカードだけで、4つの勢力それぞれのデッキが組める。好きな勢力から始めよう。</p>
+            <div class="faction-emblems">
+                <a class="faction-emblem" href="characters-grassland.html">
+                    <img src="assets/faction/emblem-grassland.webp" alt="" width="128" height="128" loading="lazy">
+                    <span>草原</span>
+                </a>
+                <a class="faction-emblem" href="characters-forest.html">
+                    <img src="assets/faction/emblem-forest.webp" alt="" width="128" height="128" loading="lazy">
+                    <span>森林</span>
+                </a>
+                <a class="faction-emblem" href="characters-mountain.html">
+                    <img src="assets/faction/emblem-mountain.webp" alt="" width="128" height="128" loading="lazy">
+                    <span>山岳</span>
+                </a>
+                <a class="faction-emblem" href="characters-ruins.html">
+                    <img src="assets/faction/emblem-ruins.webp" alt="" width="128" height="128" loading="lazy">
+                    <span>廃墟</span>
+                </a>
+            </div>
         </div>
 
         <div class="game-section" data-reveal>
@@ -72,6 +118,12 @@
             <h2 class="section-title">GACHA</h2>
             <p class="section-lead">ガチャを引いて、仲間を集めよう。</p>
             <p class="section-body">通常ガチャで幅広く、勢力ガチャで狙いを絞って。会いたいキャラを探そう。<br>提供割合は<a href="rates.html">提供割合</a>ページで公開している。</p>
+        </div>
+        <div class="game-section" data-reveal>
+            <h2 class="section-title">SUB EFFECT</h2>
+            <p class="section-lead">同じキャラでも、1枚ごとに違う。</p>
+            <p class="section-body">ガチャで手に入れたカードには、1枚ごとに「サブ効果」が3つ付く。<br>最大HPや移動速度などを少し伸ばす効果で、組み合わせはカードによって違う。<br>サブ効果が試合で効くのは、エース効果を付けたキャラ。</p>
+            <img src="assets/guide/subeffect1.webp" alt="エース効果を付けた3人の顔。それぞれの顔の下にサブ効果のアイコンが3つ並んでいる" width="550" height="200" loading="lazy" style="display:block; max-width:100%; height:auto; margin:1.8rem auto 0; border:1px solid rgba(255,255,255,0.12); border-radius:6px;">
         </div>
         <div class="guide-bottom-nav">
             <a href="game-card-content.html">
