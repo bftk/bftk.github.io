@@ -89,15 +89,15 @@
     <section class="hub-panels">
         <div class="hub-grid hub-grid-3">
         <a href="game-card-content.html" class="hub-panel" data-reveal>
-            <div class="guide-figure"><img id="guide-cards" src="assets/guide/cards.webp" alt="カードを掲げて喜ぶ2人のキャラ" width="1000" height="750" loading="lazy"></div>
+            <div class="guide-figure"><img id="guide-cards" src="assets/guide/cards_hd.webp" alt="カードを掲げて喜ぶ2人のキャラ" width="1856" height="1376" loading="lazy"></div>
             <h2 class="hub-panel-title">カード説明</h2>
         </a>
         <a href="game-deck.html" class="hub-panel" data-reveal>
-            <div class="guide-figure"><img id="guide-deck" src="assets/guide/deck.webp" alt="卓を囲んで作戦を語り合う4人のキャラ" width="1000" height="750" loading="lazy"></div>
+            <div class="guide-figure"><img id="guide-deck" src="assets/guide/deck_hd.webp" alt="卓を囲んで作戦を語り合う4人のキャラ" width="1448" height="1086" loading="lazy"></div>
             <h2 class="hub-panel-title">デッキ構築</h2>
         </a>
         <a href="game-battle.html" class="hub-panel" data-reveal>
-            <div class="guide-figure"><img id="guide-battle" src="assets/guide/battle.webp" alt="夕暮れの戦場で対峙する2人のキャラ" width="1000" height="750" loading="lazy"></div>
+            <div class="guide-figure"><img id="guide-battle" src="assets/guide/battle_hd.webp" alt="夕暮れの戦場で対峙する2人のキャラ" width="1448" height="1086" loading="lazy"></div>
             <h2 class="hub-panel-title">バトル</h2>
         </a>
         </div>
@@ -110,29 +110,29 @@
     <script>
     /* 3パネルの挿絵は順送り（ランダムではない）。本番は日替わり（2026-09-17・user判断「F5連打されたくない」）。
        日付から番号を決めるので同じ日は同じ絵。JSオフなら各 img の src がそのまま出る。
-       ⚠ 追加するときは assets/guide/ に 1000×750 の webp を置いて配列に足すだけ。
+       ⚠ 追加するときは assets/guide/ に 4:3 の webp を置いて配列に足すだけ（2026-12-20 から高精細版 1448×1086・cards_hd だけ 1856×1376）。
        ⚠ パネルごとに1つずつずらす＝毎日「①①①」にならないため */
     (function(){
         var sets = {
             'guide-cards': [
-                ['cards.webp',  'カードを掲げて喜ぶ2人のキャラ'],
-                ['cards2.webp', '教室で先生役のキャラが2人に教える場面'],
-                ['cards3.webp', 'ヘルメット姿で教本を読む3人のキャラ']
+                ['cards_hd.webp',  'カードを掲げて喜ぶ2人のキャラ'],
+                ['cards2_hd.webp', '教室で先生役のキャラが2人に教える場面'],
+                ['cards3_hd.webp', 'ヘルメット姿で教本を読む3人のキャラ']
             ],
             'guide-deck': [
-                ['deck.webp',  '卓を囲んで作戦を語り合う4人のキャラ'],
-                ['deck2.webp', '並んで睨み合う4人のちびキャラ'],
-                ['deck3.webp', 'ノートPCを覗き込んで作戦を練る2人のキャラ']
+                ['deck_hd.webp',  '卓を囲んで作戦を語り合う4人のキャラ'],
+                ['deck2_hd.webp', '並んで睨み合う4人のちびキャラ'],
+                ['deck3_hd.webp', 'ノートPCを覗き込んで作戦を練る2人のキャラ']
             ],
             'guide-battle': [
-                ['battle.webp',  '夕暮れの戦場で対峙する2人のキャラ'],
-                ['battle2.webp', '紙相撲で勝負する2人のキャラ'],
-                ['battle3.webp', 'スマホで対戦する2人のちびキャラ']
+                ['battle_hd.webp',  '夕暮れの戦場で対峙する2人のキャラ'],
+                ['battle2_hd.webp', '紙相撲で勝負する2人のキャラ'],
+                ['battle3_hd.webp', 'スマホで対戦する2人のちびキャラ']
             ]
         };
         /* MODE: 'day' = 日替わり（本番）／ 'reload' = リロードごとに順送り（編集・確認用）。
            ⚠ 確認が終わったら 'day' に戻す（'reload' はF5で絵が変わる） */
-        var MODE = 'reload';
+        var MODE = 'day';
         var n = Math.floor(Date.now() / 86400000);   /* 1970-01-01 からの日数（閲覧者の時計） */
         if (MODE === 'reload') {
             try {
